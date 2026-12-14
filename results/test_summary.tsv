@@ -1,0 +1,4 @@
+system	accuracy	known	unknown	macro_F1	weighted_F1
+baseline	0.8218	0.9066	0.4271	0.5908	0.8147
+HMM	0.8641	0.8985	0.7041	0.6337	0.8608
+test tokens 21212, unknown 3751, tags 29

@@ -1,0 +1,5 @@
+gold VP -> predicted NP: 204
+gold NP -> predicted VP: 148
+gold VP -> predicted VREL: 145
+gold VP -> predicted N: 119
+gold N -> predicted ADJ: 116

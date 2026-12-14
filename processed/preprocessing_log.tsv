@@ -1,0 +1,11 @@
+kept: multiword token	5438
+kept: Ethiopic word tagged PUNC (likely gold error)	55
+missing PUNC tag restored	1
+cp1252 quote mapped to "	2
+dropped: empty word (other)	3
+attached ። split off	3
+dropped: empty word (PUNC)	28
+kept: word with an undecodable letter	5
+dropped: stray number lines without a tag	15
+sentence ended at empty PUNC after V/AUX	17
+stray control character removed	1

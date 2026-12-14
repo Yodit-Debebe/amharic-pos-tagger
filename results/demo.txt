@@ -1,0 +1,3 @@
+ዞኑ/N ፕሮጀክቶች/N አስገነባ/V(UNK) ።/PUNC
+ተማሪዎች/N ወደ/PREP ትምህርት/N ቤት/N ሄዱ/V(UNK) ።/PUNC
+መንግስት/N ስማርትፎን/N(UNK) ገዛ/V(UNK) ።/PUNC
