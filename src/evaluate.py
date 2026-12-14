@@ -25,3 +25,16 @@ hmm = [p for s in test for p in viterbi([w for w, _ in s], m)]
 base = [counts[w].most_common(1)[0][0] if w in counts else default for w in words]
 known = [w in m['wid'] for w in words]          # in the model vocabulary V
 labels = sorted(set(gold))
+
+lines = ['system\taccuracy\tknown\tunknown\tmacro_F1\tweighted_F1']
+for name, pred in (('baseline', base), ('HMM', hmm)):
+    part = [np.mean([p == g for p, g, k in zip(pred, gold, known) if k == flag])
+            for flag in (True, False)]
+    f1 = [f1_score(gold, pred, labels=labels, average=a, zero_division=0)
+          for a in ('macro', 'weighted')]
+    lines.append('\t'.join([name] + [f'{x:.4f}' for x in
+                 (accuracy_score(gold, pred), *part, *f1)]))
+lines.append(f'test tokens {len(gold)}, unknown {known.count(False)}, tags {len(labels)}')
+report = classification_report(gold, hmm, labels=labels, digits=3, zero_division=0)
+open('results/test_summary.tsv', 'w').write('\n'.join(lines))
+open('results/test_per_tag.txt', 'w').write(report)
