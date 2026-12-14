@@ -1,0 +1,4 @@
+sentences in sample: 28738, eligible (4-60 tokens, unique): 24908
+tagged: 500 sentences, 7360 tokens
+unknown: 3475 (47.21%)
+frequent unknown words: ሥራ (11), ዓመት (11), ዓ (11), ይሄ (10), ም (10), እንዲህ (8), እኔ (8), ዓይነት (7), ኳስ (7), ክለቦች (7), ጨዋታ (6), ለምን (5), መጽሐፍ (5), አይችልም (5), የውድድር (5)
