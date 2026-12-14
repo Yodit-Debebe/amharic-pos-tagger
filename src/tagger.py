@@ -44,3 +44,14 @@ def tag(text):
         tags = viterbi([stand_in(w) for w in s], MODEL)
         out += [(w, t, stand_in(w) not in MODEL['wid']) for w, t in zip(s, tags)]
     return out
+
+def show(text):
+    for w, t, unk in tag(text):
+        print(f'{w}\t{t}' + ('\t<UNK>' if unk else ''))
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        show(' '.join(sys.argv[1:]))
+    else:
+        while (line := input('\nsentence (empty to quit): ').strip()):
+            show(line)
