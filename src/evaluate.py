@@ -38,3 +38,14 @@ lines.append(f'test tokens {len(gold)}, unknown {known.count(False)}, tags {len(
 report = classification_report(gold, hmm, labels=labels, digits=3, zero_division=0)
 open('results/test_summary.tsv', 'w').write('\n'.join(lines))
 open('results/test_per_tag.txt', 'w').write(report)
+
+cm = confusion_matrix(gold, hmm, labels=labels)
+norm = cm / cm.sum(1, keepdims=True)
+with open('results/confusion_matrix.csv', 'w', newline='') as f:
+    w = csv.writer(f); w.writerow(['gold/pred'] + labels)
+    w.writerows([t, *np.round(r, 4)] for t, r in zip(labels, norm))
+plt.figure(figsize=(12, 10)); plt.imshow(norm, cmap='Blues', vmin=0, vmax=1); plt.colorbar()
+plt.xticks(range(len(labels)), labels, rotation=90); plt.yticks(range(len(labels)), labels)
+plt.xlabel('predicted'); plt.ylabel('gold'); plt.tight_layout()
+plt.savefig('results/confusion_matrix.png', dpi=150)
+
