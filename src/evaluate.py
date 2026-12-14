@@ -49,3 +49,7 @@ plt.xticks(range(len(labels)), labels, rotation=90); plt.yticks(range(len(labels
 plt.xlabel('predicted'); plt.ylabel('gold'); plt.tight_layout()
 plt.savefig('results/confusion_matrix.png', dpi=150)
 
+top = Counter((g, p) for g, p in zip(gold, hmm) if g != p).most_common(5)
+conf = '\n'.join(f'gold {g} -> predicted {p}: {n}' for (g, p), n in top)
+open('results/top_confusions.txt', 'w').write(conf)
+print('\n'.join(lines)); print(report); print(conf)
