@@ -3,6 +3,16 @@
 NLP Assignment-2 (group). A supervised first-order HMM part-of-speech tagger for Amharic, trained on the
 WIC corpus, decoded with a Viterbi algorithm written from scratch (log space, backpointers), and applied to GPAC.
 
+## Team Members
+
+| No. | Full Name | Student ID |
+|:---:|-----------|------------|
+| 1 | Anansi Sime | UGR/9691/15 |
+| 2 | Biniam Markos  | UGR/6500/15 |
+| 3 | Tsion Shimelis| UGR/0654/15 |
+| 4 | Venusia Biruk | UGR/3522/15 |
+| 5 | Yodit Debebe | UGR/8065/15 |
+
 ## Results (WIC test set, seed 42)
 
 | System | Accuracy | Macro F1 |
