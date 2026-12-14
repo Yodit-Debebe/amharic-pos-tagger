@@ -30,3 +30,17 @@ def sentences(tokens):
             yield cur; cur = []
     if cur:
         yield cur
+
+def stand_in(w):
+    """Punctuation that WIC lacks is scored like a similar WIC mark."""
+    if w in MODEL['wid'] or any(c.isalnum() for c in w):
+        return w
+    return '።' if w in END else '"'
+
+def tag(text):
+    """Return a list of (word, tag, is_unknown)."""
+    out = []
+    for s in sentences(tokenize(text)):
+        tags = viterbi([stand_in(w) for w in s], MODEL)
+        out += [(w, t, stand_in(w) not in MODEL['wid']) for w, t in zip(s, tags)]
+    return out
